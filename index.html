@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GURUDEV MUSIC SSB</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101b2d;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 20px 10px;
+    background: linear-gradient(135deg, #00bfa5, #5424a8);
+}
+
+header img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 5px;
+}
+
+header h1 {
+    color: #ffdf65;
+    margin-top: 10px;
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 7px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: #172b42;
+    padding: 10px;
+    gap: 8px;
+}
+
+nav button {
+    background: #00a99a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #e6a900;
+    color: black;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+    min-height: 300px;
+}
+
+#home {
+    display: block;
+}
+
+h2 {
+    color: #ffdc62;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.welcome {
+    text-align: center;
+    background: linear-gradient(135deg, #173d55, #452477);
+    padding: 25px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.folder {
+    background: #243c55;
+    border: 1px solid #00bfa5;
+    border-radius: 10px;
+    padding: 22px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.folder:hover {
+    background: #51318a;
+}
+
+.folder span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.video-card {
+    background: #243c55;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 15px auto;
+    max-width: 750px;
+}
+
+.video-card iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 8px;
+}
+
+.video-card h3 {
+    color: #ffdc62;
+    margin: 12px 0;
+}
+
+.link-button {
+    display: inline-block;
+    background: #e60023;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+.info {
+    text-align: center;
+    background: #243c55;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    background: #172b42;
+    padding: 18px;
+    margin-top: 30px;
+    color: #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="images/logo.png" alt="Gurudev Music Logo">
+    <h1>GURUDEV MUSIC SSB</h1>
+    <p>राजस्थानी भजन | लाइव प्रोग्राम | भक्ति संगीत</p>
+</header>
+
+<nav>
+    <button onclick="home()">🏠 Home</button>
+    <button onclick="openPage('bhajan')">🎵 Bhajan</button>
+    <button onclick="openPage('live')">🎤 Live</button>
+    <button onclick="openPage('artists')">🎙 Artists</button>
+    <button onclick="openPage('new')">🆕 New</button>
+    <button onclick="openPage('gallery')">🖼 Gallery</button>
+    <button onclick="openPage('videos')">▶ Videos</button>
+    <button onclick="openPage('contact')">📞 Contact</button>
+</nav>
+
+<div class="container">
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page">
+        <div class="welcome">
+            <h2>आपका स्वागत है</h2>
+            <p>GURUDEV MUSIC SSB की वेबसाइट पर आपका हार्दिक स्वागत है।</p>
+            <p>यहाँ आपको राजस्थानी भजन और लाइव प्रोग्राम देखने को मिलेंगे।</p>
+        </div>
+
+        <h2>हमारे Folders</h2>
+
+        <div class="folder-grid">
+            <div class="folder" onclick="openPage('bhajan')">
+                <span>🎵</span>Bhajan
+            </div>
+            <div class="folder" onclick="openPage('live')">
+                <span>🎤</span>Live Program
+            </div>
+            <div class="folder" onclick="openPage('artists')">
+                <span>🎙</span>Artists
+            </div>
+            <div class="folder" onclick="openPage('new')">
+                <span>🆕</span>New Bhajan
+            </div>
+            <div class="folder" onclick="openPage('gallery')">
+                <span>🖼</span>Gallery
+            </div>
+            <div class="folder" onclick="openPage('videos')">
+                <span>▶</span>Videos
+            </div>
+            <div class="folder" onclick="openPage('contact')">
+                <span>📞</span>Contact
+            </div>
+        </div>
+    </section>
+
+    <!-- BHAJAN FOLDER -->
+    <section id="bhajan" class="page">
+        <h2>🎵 Bhajan Collection</h2>
+        <div class="info">
+            <p>GURUDEV MUSIC SSB के राजस्थानी भजन यहाँ मिलेंगे।</p>
+        </div>
+    </section>
+
+    <!-- LIVE FOLDER -->
+    <section id="live" class="page">
+        <h2>🎤 Live Programs</h2>
+        <div class="info">
+            <p>हमारे लाइव भजन और प्रोग्राम यहाँ देख सकते हैं।</p>
+        </div>
+    </section>
+
+    
+<!-- ARTISTS FOLDER -->
+<section id="artists" class="page">
+    <h2>🎙 हमारे कलाकार</h2>
+
+    <div class="artist-grid">
+
+        <div class="artist-card">
+          
+        </div>
+      <h3>महावीर सांखला</h3>
+<h3>संपत उपाध्याय</h3>
+<h3>मंजू बाईसा</h3>
+<h3>इमी लाल सिद्ध</h3>
+<h3>भंवर मारवाड़ी पल्लू</h3>
+<h3>शंभू राणा</h3>
+<h3>विष्णु प्रजापत</h3>
+
+    </div>
+</section>
+  
+
+  
+
+
+
+        <div class="info">
+          
+        </div>
+    </section>
+
+    <!-- NEW FOLDER -->
+    <section id="new" class="page">
+        <h2>🆕 New Bhajan</h2>
+        <div class="info">
+            <p>नए भजन जल्द ही यहाँ उपलब्ध होंगे।</p>
+        </div>
+    </section>
+
+    <!-- GALLERY FOLDER -->
+    <section id="gallery" class="page">
+        <h2>🖼 Photo Gallery</h2>
+        <div class="info">
+            <p>कार्यक्रमों की फोटो यहाँ दिखाई जाएँगी।</p>
+        </div>
+    </section>
+
+    <!-- VIDEOS FOLDER -->
+    <section id="videos" class="page">
+        <h2>▶ GURUDEV MUSIC SSB Videos</h2>
+
+        <div class="video-card">
+            <iframe
+                src="https://www.youtube.com/embed/kwvT_ngj5X0"
+                title="Gurudev Music SSB Bhajan"
+                allowfullscreen>
+            </iframe>
+
+            <h3>GURUDEV MUSIC SSB - Bhajan</h3>
+
+            <a class="link-button"
+               href="https://youtu.be/kwvT_ngj5X0"
+               target="_blank">
+               YouTube पर देखें
+            </a>
+        </div>
+      
+<div class="video-card">
+    <iframe
+        src="https://www.youtube.com/embed/TEe7pXeIgm8"
+        title="GURUDEV MUSIC SSB - New Bhajan"
+        allowfullscreen>
+    </iframe>
+
+    <h3></h3>
+
+    <a class="link-button"
+       href="https://youtu.be/TEe7pXeIgm8"
+       target="_blank">
+       YouTube पर देखें
+    </a>
+  
+</div>
+      
+<div class="video-card">
+    <iframe
+        src="https://www.youtube.com/embed/tZcwJjIcf1s"
+        title="GURUDEV MUSIC SSB - Bhajan 3"
+        allowfullscreen>
+    </iframe>
+
+    <h3></h3>
+
+    <a class="link-button"
+       href="https://youtu.be/tZcwJjIcf1s"
+       target="_blank">
+       YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 4 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/joyrcovTuYg"
+        title="Bhajan Video 4" allowfullscreen>
+    </iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/joyrcovTuYg" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 5 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/iSLvQDP6qWY"
+        title="Bhajan Video 5" allowfullscreen>
+    </iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/iSLvQDP6qWY" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 6 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/tb-2N478G-g"
+        title="Bhajan Video 6" allowfullscreen>
+    </iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/tb-2N478G-g" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 7 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/A6f_wu8D148"
+        title="Bhajan Video 7" allowfullscreen>
+    </iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/A6f_wu8D148" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+      
+<!-- VIDEO 8 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/Z3BQnxPTK0U"
+        title="Bhajan Video 8" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/Z3BQnxPTK0U" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 9 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/qV55IF2A0_Q"
+        title="Bhajan Video 9" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/qV55IF2A0_Q" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 10 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/Jdug4VXk_34"
+        title="Bhajan Video 10" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/Jdug4VXk_34" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 11 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/STMXmNkmLD8"
+        title="Bhajan Video 11" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/STMXmNkmLD8" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 12 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/FQRE0WuY8CE"
+        title="Bhajan Video 12" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/FQRE0WuY8CE" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+      
+<!-- VIDEO 13 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/ah7-TbwVaYA"
+        title="Bhajan Video 13" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/ah7-TbwVaYA" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 14 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/IpNg2uz4PTY"
+        title="Bhajan Video 14" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/IpNg2uz4PTY" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 15 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/byrGJZeOzvY"
+        title="Bhajan Video 15" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/byrGJZeOzvY" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 16 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/uGwHzgDsy1I"
+        title="Bhajan Video 16" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/uGwHzgDsy1I" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+      
+<!-- VIDEO 17 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/iwolIzHQLuc"
+        title="Bhajan Video 17" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/iwolIzHQLuc" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 18 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/FRWNTwwd0T4"
+        title="Bhajan Video 18" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/FRWNTwwd0T4" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 19 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/6uX4CBbbBTs"
+        title="Bhajan Video 19" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/6uX4CBbbBTs" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+<!-- VIDEO 20 -->
+<div class="video-card">
+    <iframe src="https://www.youtube.com/embed/2jJBCMqLOjw"
+        title="Bhajan Video 20" allowfullscreen></iframe>
+    <h3></h3>
+    <a class="link-button" href="https://youtu.be/2jJBCMqLOjw" target="_blank">
+        YouTube पर देखें
+    </a>
+</div>
+
+
+
+
+
+
+        <div class="info">
+            हमारे और वीडियो देखने के लिए YouTube चैनल पर जाएँ।
+            <br>
+            <a class="link-button"
+               href="https://youtube.com/@gurudevmusicssb"
+               target="_blank">
+               Subscribe Channel
+            </a>
+        </div>
+    </section>
+
+    
+<!-- CONTACT FOLDER -->
+<section id="contact" class="page">
+    <h2>📞 Contact Us</h2>
+
+    <div class="info">
+        <h3>GURUDEV MUSIC SSB</h3>
+
+        <p>हमसे संपर्क करने के लिए नीचे दिए गए नंबर पर कॉल करें।</p>
+
+        <p>📱 Mobile Number:</p>
+
+        <h3>7229857028</h3>
+
+        <a class="link-button"
+           href="tel:7229857028">
+           📞 Call Now
+        </a>
+
+        <br><br>
+
+        <a class="link-button"
+           href="https://wa.me/917229857028"
+           target="_blank">
+           WhatsApp पर संपर्क करें
+        </a>
+
+        <br><br>
+
+        <a class="link-button"
+           href="https://youtube.com/@gurudevmusicssb"
+           target="_blank">
+           YouTube Channel
+        </a>
+    </div>
+</section>
+
+        <div class="info">
+            <p>GURUDEV MUSIC SSB</p>
+            <p>हमारे YouTube चैनल से जुड़ें।</p>
+            <a class="link-button"
+               href="https://youtube.com/@gurudevmusicssb"
+               target="_blank">
+               Visit YouTube Channel
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 GURUDEV MUSIC SSB</p>
+    <p>All Rights Reserved</p>
+</footer>
+
+<script>
+function home() {
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.style.display = 'none';
+    });
+
+    document.getElementById('home').style.display = 'block';
+}
+
+function openPage(id) {
+    document.querySelectorAll('.page').forEach(function(page) {
+        page.style.display = 'none';
+    });
+
+    document.getElementById(id).style.display = 'block';
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
